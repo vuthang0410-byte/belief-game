@@ -199,7 +199,7 @@ export default function BeliefGame() {
       const data = await res.json();
       let content = data.content || 'Lỗi, thử lại.';
       
-      const match = content.match(/\{"action"\s*:\s*"add_belief".*?\}/s);
+      const match = content.match(/\{"action"\s*:\s*"add_belief"[^}]*\}/);
       if (match) {
         try {
           const parsed = JSON.parse(match[0]);
